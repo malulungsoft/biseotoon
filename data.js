@@ -1,0 +1,119 @@
+/* 로판 서재 — 콘텐츠 매니페스트 (이 파일만 고치면 작품이 추가됩니다) */
+window.APP_VERSION = "0.3.3";
+window.APP_UPDATED_AT = "2026-12-22";
+window.WORKS = [
+  {
+    id: "w1",
+    title: "회귀 7회차 영애",
+    author: "마루룽",
+    style: "2D 웹툰풍",
+    days: "매일",
+    color: "#8C2E3C",
+    logline: "여섯 번 죽고 일곱 번째 아침. 세상이 등을 돌려도 비서 에단만은 내 편이다.",
+    note: "1화 10컷 정식 작화 공개 완료 · 1부 20화 완결 극본 확정",
+    cover: "images/w1_cover.webp",
+    episodes: [
+      {
+        no: 1,
+        title: "1화 · 일곱 번째 아침",
+        date: "2026-12-22",
+        strips: [
+          "images/w1_ep01.webp"
+        ],
+        captions: [
+          "첫 번째 생. 무도회, 파혼. / 이 약혼, 오늘부로 파기하겠어.",
+          "두 번째 생. 눈보라 속 회랑. / 이번에도 결국 혼자 남았네…",
+          "세 번째부터 여섯 번째까지. / 여섯 번이나, 전부 잘못 골랐어.",
+          "일곱 번째 생. 3월 17일 아침. / 일곱 번째 생, 이번엔 내가 안 골라.",
+          "에단, 내 조건들 전부 정리했어.",
+          "무도회 말고, 비서들끼리 먼저 보죠.",
+          "우리 공작님 조건부터 보실래요?",
+          "연락 텀, 술·담배, 생활 리듬까지.",
+          "겉만 화려한 후보들은 전부 탈락입니다.",
+          "드디어 완벽하게 맞는 분을 찾았네요."
+        ]
+      }
+    ]
+  },
+  {
+    id: "w2",
+    title: "물으시기 전에 읽었습니다",
+    author: "마루룽",
+    style: "벨 에포크풍",
+    days: "매일",
+    color: "#9A6B4F",
+    logline: "1900년 파리 살롱, 신흥 상인가 영애 오데트 곁에서 눈치 다 아는 비서 레옹이 판을 깐다.",
+    note: "1화 10컷 정식 작화 공개 완료 · 2화 제작 중",
+    cover: "images/w2_cover.webp",
+    episodes: [
+      {
+        no: 1,
+        title: "1화 · 물으시기 전에 읽었습니다",
+        date: "2026-12-22",
+        strips: [
+          "images/w2_ep01.webp"
+        ],
+        captions: [
+          "다들 나만 보는 것 같아.",
+          "후작부인의 부채가 닫혔습니다.",
+          "오른편 세 분이 소문을 돌립니다.",
+          "무슨 소문인데? / 아버님 장사가 기운다는 얘기입니다.",
+          "(대사 없음)",
+          "상인의 따님이라지요.",
+          "삼 년 전 그 포도주를 청하십시오.",
+          "삼 년 전 그 포도주, 아직 있나요?",
+          "그걸 기억하시다니. 앉으세요.",
+          "어떻게 알았어? / 물으시기 전에 읽었습니다."
+        ]
+      }
+    ]
+  },
+  {
+    id: "w3",
+    title: "명령하지 않아도, 비서는 알고 있다",
+    author: "마루룽",
+    style: "실사 시네마틱",
+    days: "매일",
+    color: "#4A5A66",
+    logline: "빚더미에 앉은 영애 리아나 곁에서, 말하기 전에 모든 걸 준비해 두는 수석 비서 세라의 이야기.",
+    note: "1화 10컷 공개 완료 · 2화 제작 중",
+    cover: "images/w3_cover.webp",
+    episodes: [
+      {
+        no: 1,
+        title: "1화 · 오늘까지 갚으라고?",
+        date: "2026-12-22",
+        strips: [
+          "images/w3_ep01.webp"
+        ],
+        captions: [
+          "오늘까지 갚으라고?",
+          "이미 준비해 두었습니다.",
+          "내가 말한 적 없는데?",
+          "어젯밤 한숨으로 알았습니다.",
+          "",
+          "이 조건이면… 가능합니다.",
+          "",
+          "한 달 뒤 다시 오지.",
+          "넌 대체 누구 편이야? / 아가씨 편입니다.",
+          "손님맞이도 준비했습니다."
+        ]
+      }
+    ]
+  }
+];
+
+/* 움직이는 서재 — 로판 쇼츠 아카이브 (외부 유튜브로 연결) */
+window.SHORTS = [
+  { id: "1fKVlLUdmxA", series: "파리의 연서", title: "답장이 또 사흘 만이에요 · 1화", thumb: "images/videos/belle_ep01.webp" },
+  { id: "098cpruL_rs", series: "파리의 연서", title: "이번 주말엔 뭘 하면 좋을까요? · 2화", thumb: "images/videos/belle_ep02.webp" },
+  { id: "YxUA99bULm8", series: "파리의 연서", title: "1900년 파리, 우연은 준비된 사람에게만 · 3화", thumb: "images/videos/belle_ep03.webp" },
+  { id: "B3yXEXwhI3Y", series: "악역영애", title: "파혼당한 영애의 다음 공작 검증 · 1화", thumb: "images/videos/villainess_ep01.webp" },
+  { id: "fdQYqYzeyHs", series: "악역영애", title: "비서끼리 검증 끝내고 만난 첫 티타임 · 2화", thumb: "images/videos/villainess_ep02.webp" },
+  { id: "Uv8lmqxmQ2w", series: "악역영애", title: "두 번째 만남, 어색할 틈이 없었다 · 3화", thumb: "images/videos/villainess_ep03.webp" },
+  { id: "gM76eT-GEV0", series: "시스템창", title: "호감도 0% 황태자 거르고 살아남기 · 1화", thumb: "images/videos/system_ep01.webp" },
+  { id: "3Lbq8n6rG00", series: "시스템창", title: "속마음 다 뜨는 황태자 컷, 마탑주 직진 · 2화", thumb: "images/videos/system_ep02.webp" },
+  { id: "5ka80V0veVY", series: "회귀·계약", title: "회귀 3회차, 이번엔 비서에게 먼저", thumb: "images/videos/rofan3_ep01.webp" },
+  { id: "PsHFJeFHMoA", series: "회귀·계약", title: "일곱 번째 회귀, 이번엔 내가 안 고른다", thumb: "images/videos/rofan7_ep01.webp" },
+  { id: "QzOMMGmaS4E", series: "회귀·계약", title: "계약서 3조, 사랑은 금지 · 북부대공", thumb: "images/videos/duke_contract.webp" }
+];

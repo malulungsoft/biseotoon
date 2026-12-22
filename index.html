@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>비서툰 — 매일 한 화, 세 편의 사랑</title>
+<meta name="description" content="AI 비서 이전에 비서들은 무얼 했을까? 매일 한 화씩 연재되는 세 편의 로판 웹툰 — 비서툰">
+<meta name="theme-color" content="#F6F1E8">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://biseotoon.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="비서툰">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="비서툰 — 매일 한 화, 세 편의 사랑">
+<meta property="og:description" content="AI 비서 이전에 비서들은 무얼 했을까? 회귀 7회차 영애 · 물으시기 전에 읽었습니다 · 명령하지 않아도, 비서는 알고 있다 — 매일 연재되는 세 편의 로판 웹툰">
+<meta property="og:url" content="https://biseotoon.vercel.app/">
+<meta property="og:image" content="https://biseotoon.vercel.app/images/w1_cover.webp">
+<meta property="og:image:alt" content="회귀 7회차 영애 표지">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Cpath d='M5 2h14a2 2 0 0 1 2 2v23l-9-6-9 6V4a2 2 0 0 1 2-2z' fill='%238C2E3C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --paper:#F6F1E8; --paper2:#FBF7F0; --ink:#241F1B; --muted:#8A7F73;
+    --line:#E4DACA; --accent:#8C2E3C;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height:1.6; letter-spacing:-0.01em;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  }
+  .serif{font-family:Hahmlet, "Apple SD Gothic Neo", serif}
+  a{color:inherit; text-decoration:none}
+  img{display:block}
+
+  /* 진행률 */
+  #bar{position:fixed; top:0; left:0; height:2px; width:0; background:var(--accent); z-index:50; transition:width .08s linear}
+
+  /* 상단 */
+  header{
+    display:flex; align-items:baseline; justify-content:space-between;
+    gap:12px; padding:22px 20px 14px;
+  }
+  .brand{display:flex; align-items:center; gap:9px; font-size:21px; letter-spacing:-0.02em}
+  .brand svg{width:19px; height:24px; flex:0 0 auto; display:block}
+  .brand .bt{display:flex; flex-direction:column; line-height:1.15}
+  .brand small{display:block; font-family:"Pretendard Variable", Pretendard, sans-serif; font-size:11px; color:var(--muted); letter-spacing:.04em; margin-top:2px}
+  .today{font-size:11.5px; color:var(--muted); text-align:right; line-height:1.5}
+
+  main{max-width:720px; margin:0 auto; padding:0 20px}
+  #home-tail{padding-bottom:40px}
+  @media (min-width:820px){ main{max-width:760px} }
+
+  /* 히어로 */
+  .hero{position:relative; border-radius:14px; overflow:hidden; background:var(--paper2)}
+  .hero img{width:100%; aspect-ratio:16/11; object-fit:cover; object-position:center 22%}
+  .hero .scrim{position:absolute; inset:0; background:linear-gradient(180deg, rgba(246,241,232,0) 34%, rgba(246,241,232,.92) 72%, var(--paper) 100%)}
+  .hero .over{position:absolute; left:0; right:0; bottom:0; padding:18px 18px 16px}
+  .kicker{font-size:11px; letter-spacing:.14em; color:var(--accent); text-transform:uppercase}
+  .hero h1{font-size:23px; margin:6px 0 4px; line-height:1.35}
+  .hero p{margin:0 0 12px; font-size:13px; color:#5C534A; max-width:34ch}
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 18px;
+    border-radius:999px; background:var(--ink); color:var(--paper2); font-size:14px; border:0;
+    font-family:inherit; cursor:pointer;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent; color:var(--ink); border:1px solid var(--line)}
+
+  h2.sec{font-size:13px; letter-spacing:.1em; color:var(--muted); margin:36px 0 12px; font-weight:500}
+
+  /* 작품 목록 */
+  .row{display:flex; gap:14px; align-items:center; padding:14px 0; border-top:1px solid var(--line)}
+  .row:last-of-type{border-bottom:1px solid var(--line)}
+  .row .thumb{width:66px; height:92px; border-radius:8px; object-fit:cover; object-position:center 20%; flex:0 0 auto; background:#EDE5D8}
+  .row .body{min-width:0; flex:1}
+  .row .title{font-size:16.5px; margin:0 0 3px}
+  .row .log{font-size:12.5px; color:#5C534A; margin:0 0 6px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical}
+  .row .meta{font-size:11.5px; color:var(--muted)}
+  .dot{color:var(--line); margin:0 6px}
+  .new{color:var(--accent)}
+
+  /* 움직이는 서재 (쇼츠) */
+  .sec-row{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:36px 0 12px}
+  .sec-row h2.sec{margin:0}
+  .sec-sub{font-size:11.5px; color:var(--muted)}
+  .vfilters{display:flex; gap:6px; overflow-x:auto; padding-bottom:10px; scrollbar-width:none}
+  .vfilters::-webkit-scrollbar{display:none}
+  .vf{
+    flex:0 0 auto; font-family:inherit; font-size:12px; color:#5C534A;
+    background:transparent; border:1px solid var(--line); border-radius:999px;
+    padding:6px 12px; min-height:32px; cursor:pointer;
+  }
+  .vf.on{background:var(--ink); border-color:var(--ink); color:var(--paper2)}
+  .vshelf{display:flex; gap:11px; overflow-x:auto; padding:2px 2px 10px; scroll-snap-type:x proximity; scrollbar-width:none}
+  .vshelf::-webkit-scrollbar{display:none}
+  .vcard{
+    position:relative; flex:0 0 142px; aspect-ratio:9/15; border-radius:11px; overflow:hidden;
+    background:#EDE5D8; scroll-snap-align:start; border:1px solid rgba(36,31,27,.06); display:block;
+  }
+  .vcard[hidden]{display:none !important}
+  #shorts-zone{max-width:720px; margin:0 auto; padding:0 20px}
+  @media (min-width:820px){ #shorts-zone{max-width:760px} }
+  #shorts-zone[hidden]{display:none !important}
+  .vcard img{width:100%; height:100%; object-fit:cover; object-position:center 20%}
+  .vcard .vscrim{position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,16,13,.08) 0%, rgba(20,16,13,0) 40%, rgba(20,16,13,.86) 100%)}
+  .vcard .vplay{
+    position:absolute; top:9px; right:9px; width:26px; height:26px; border-radius:999px;
+    background:rgba(20,16,13,.52); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center;
+    color:#FAF5EE; font-size:10px; padding-left:1.5px;
+  }
+  .vcard .vmeta{position:absolute; left:10px; right:10px; bottom:10px; color:#FAF5EE}
+  .vcard .vser{font-size:10px; letter-spacing:.06em; color:#E8C9CE; margin-bottom:2px}
+  .vcard .vt{font-size:12px; line-height:1.34; font-weight:500; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+
+  /* 편성표 */
+  table.sched{width:100%; border-collapse:collapse; font-size:12.5px; color:#4C443C}
+  table.sched th,table.sched td{text-align:left; padding:9px 0; border-top:1px solid var(--line); vertical-align:top}
+  table.sched th{color:var(--muted); font-weight:500; width:64px}
+  table.sched tr:last-child td,table.sched tr:last-child th{border-bottom:1px solid var(--line)}
+
+  /* 작가 참여 */
+  .invite{margin-top:34px; padding:18px; border:1px solid var(--line); border-radius:12px; background:var(--paper2)}
+  .invite p{margin:0 0 12px; font-size:13px; color:#5C534A}
+
+  /* 작품 상세 */
+  .back{display:inline-flex; align-items:center; min-height:44px; font-size:13px; color:var(--muted); background:none; border:0; font-family:inherit; padding:0; margin-top:6px}
+  .detail{display:flex; gap:16px; margin-top:8px}
+  .detail img{width:132px; aspect-ratio:3/4.2; object-fit:cover; object-position:center 18%; border-radius:10px; flex:0 0 auto}
+  .detail .info{min-width:0}
+  .detail h1{font-size:22px; margin:2px 0 6px; line-height:1.32}
+  .detail .log{font-size:13px; color:#5C534A; margin:0 0 12px}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px}
+  .chip{font-size:11.5px; color:#5C534A; border:1px solid var(--line); border-radius:999px; padding:4px 10px}
+  .ep{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 0; border-top:1px solid var(--line); min-height:52px}
+  .ep .n{font-size:14.5px}
+  .ep .d{font-size:11.5px; color:var(--muted); margin-top:2px}
+  .note{margin-top:22px; font-size:11.5px; color:var(--muted); line-height:1.7}
+
+  /* 뷰어 */
+  .reader{max-width:720px; margin:0 auto; background:#fff}
+  body.reading{background:#fff}
+  .topbar{position:sticky; top:0; background:rgba(255,255,255,.94); backdrop-filter:blur(8px); border-bottom:1px solid #EFE9DE; display:flex; align-items:center; gap:10px; padding:6px 14px; z-index:20}
+  .topbar .t{font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .topbar button{min-height:44px; min-width:44px; background:none; border:0; font-size:15px; color:var(--ink); font-family:inherit}
+  .cuts{display:block}
+  .cut{width:100%}
+  .cap{font-family:Hahmlet, serif; font-size:15.5px; line-height:1.85; text-align:center; color:#2B2521; padding:20px 26px 26px; margin:0 auto; max-width:30ch}
+  .endcard{padding:44px 24px calc(44px + env(safe-area-inset-bottom)); text-align:center; background:var(--paper)}
+  .endcard .f{font-size:12px; color:var(--muted); letter-spacing:.08em}
+  .endcard .title{font-size:18px; margin:8px 0 18px}
+  .endcard .next{font-size:13px; color:#5C534A; margin-bottom:20px}
+  .endcard .btns{display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
+
+  /* 세로 롱 스트립 뷰어 · 아카이브 · 푸터 */
+  .cut.strip{width:100%; height:auto}
+  .archived{padding:56px 24px calc(56px + env(safe-area-inset-bottom)); text-align:center; background:var(--paper); color:#5C534A}
+  .archived .f{font-size:12px; color:var(--muted); letter-spacing:.08em; margin-bottom:10px}
+  .archived p{font-size:15px; margin:0}
+  .foot{font-size:11px; color:var(--muted); text-align:center; margin:26px 0 6px; letter-spacing:.02em; line-height:1.9}
+  .foot a{text-decoration:underline; text-underline-offset:2px}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header id="hdr"></header>
+<main id="app"></main>
+<section id="shorts-zone">
+  <div class="sec-row">
+    <h2 class="sec">움직이는 서재</h2>
+    <span class="sec-sub">YouTube 쇼츠 · 11편</span>
+  </div>
+  <div class="vfilters" id="vfilters">
+    <button type="button" class="vf on" data-ser="전체">전체</button>
+    <button type="button" class="vf" data-ser="파리의 연서">파리의 연서</button>
+    <button type="button" class="vf" data-ser="악역영애">악역영애</button>
+    <button type="button" class="vf" data-ser="시스템창">시스템창</button>
+    <button type="button" class="vf" data-ser="회귀·계약">회귀·계약</button>
+  </div>
+  <div class="vshelf" id="vshelf">
+    <a class="vcard" data-ser="파리의 연서" href="https://youtube.com/shorts/1fKVlLUdmxA"><img src="images/videos/belle_ep01.webp" alt="" loading="lazy"><div class="vscrim"></div><div class="vplay" aria-hidden="true">▶</div><div class="vmeta"><div class="vser">파리의 연서</div><div class="vt serif">답장이 또 사흘 만이에요 · 1화</div></div></a>
+    <a class="vcard" data-ser="파리의 연서" href="https://youtube.com/shorts/098cpruL_rs"><img src="images/videos/belle_ep02.webp" alt="" loading="lazy"><div class="vscrim"></div><div class="vplay" aria-hidden="true">▶</div><div class="vmeta"><div class="vser">파리의 연서</div><div class="vt serif">이번 주말엔 뭘 하면 좋을까요? · 2화</div></div></a>
+    <a class="vcard" data-ser="파리의 연서" href="https://youtube.com/shorts/YxUA99bULm8"><img src="images/videos/belle_ep03.webp" alt="" loading="lazy"><div class="vscrim"></div><div class="vplay" aria-hidden="true">▶</div><div class="vmeta"><div class="vser">파리의 연서</div><div class="vt serif">1900년 파리, 우연은 준비된 사람에게만 · 3화</div></div></a>
+    <a class="vcard" data-ser="악역영애" href="https://youtube.com/shorts/B3yXEXwhI3Y"><img src="images/videos/villainess_ep01.webp" alt="" loading="lazy"><div class="vscrim"></div><div class="vplay" aria-hidden="true">▶</div><div class="vmeta"><div class="vser">악역영애</div><div class="vt serif">파혼당한 영애의 다음 공작 검증 · 1화</div></div></a>
+    <a class="vcard" data-ser="악역영애" href="https://youtube.com/shorts/fdQYqYzeyHs"><img src="images/videos/villainess_ep02.webp" alt="" loading="lazy"><div class="vscrim"></div><div class="vplay" aria-hidden="true">▶</div><div class="vmeta"><div class="vser">악역영애</div><div class="vt serif">비서끼리 검증 끝내고 만난 첫 티타임 · 2화</div></div></a>
+    <a class="vcard" data-ser="악역영애" href="https://youtube.com/shorts/Uv8lmqxmQ2w"><img src="images/videos/villainess_ep03.webp" alt="" loading="lazy"><div class="vscrim"></div><div class="vplay" aria-hidden="true">▶</div><div class="vmeta"><div class="vser">악역영애</div><div class="vt serif">두 번째 만남, 어색할 틈이 없었다 · 3화</div></div></a>
+    <a class="vcard" data-ser="시스템창" href="https://youtube.com/shorts/gM76eT-GEV0"><img src="images/videos/system_ep01.webp" alt="" loading="lazy"><div class="vscrim"></div><div class="vplay" aria-hidden="true">▶</div><div class="vmeta"><div class="vser">시스템창</div><div class="vt serif">호감도 0% 황태자 거르고 살아남기 · 1화</div></div></a>
+    <a class="vcard" data-ser="시스템창" href="https://youtube.com/shorts/3Lbq8n6rG00"><img src="images/videos/system_ep02.webp" alt="" loading="lazy"><div class="vscrim"></div><div class="vplay" aria-hidden="true">▶</div><div class="vmeta"><div class="vser">시스템창</div><div class="vt serif">속마음 다 뜨는 황태자 컷, 마탑주 직진 · 2화</div></div></a>
+    <a class="vcard" data-ser="회귀·계약" href="https://youtube.com/shorts/5ka80V0veVY"><img src="images/videos/rofan3_ep01.webp" alt="" loading="lazy"><div class="vscrim"></div><div class="vplay" aria-hidden="true">▶</div><div class="vmeta"><div class="vser">회귀·계약</div><div class="vt serif">회귀 3회차, 이번엔 비서에게 먼저</div></div></a>
+    <a class="vcard" data-ser="회귀·계약" href="https://youtube.com/shorts/PsHFJeFHMoA"><img src="images/videos/rofan7_ep01.webp" alt="" loading="lazy"><div class="vscrim"></div><div class="vplay" aria-hidden="true">▶</div><div class="vmeta"><div class="vser">회귀·계약</div><div class="vt serif">일곱 번째 회귀, 이번엔 내가 안 고른다</div></div></a>
+    <a class="vcard" data-ser="회귀·계약" href="https://youtube.com/shorts/QzOMMGmaS4E"><img src="images/videos/duke_contract.webp" alt="" loading="lazy"><div class="vscrim"></div><div class="vplay" aria-hidden="true">▶</div><div class="vmeta"><div class="vser">회귀·계약</div><div class="vt serif">계약서 3조, 사랑은 금지 · 북부대공</div></div></a>
+  </div>
+</section>
+<main id="home-tail"></main>
+<script src="data.js"></script>
+<script>
+const W = window.WORKS || [];
+const SHORTS = window.SHORTS || [];
+let activeSeries = '전체';
+const APP_VERSION = window.APP_VERSION || '';
+const APP_UPDATED_AT = window.APP_UPDATED_AT || '';
+const $ = (s, el=document) => el.querySelector(s);
+const find = id => W.find(w => w.id === id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TODAY = new Date();
+const DOW = ['일','월','화','수','목','금','토'][TODAY.getDay()];
+const dayStr = `${TODAY.getFullYear()}년 ${TODAY.getMonth()+1}월 ${TODAY.getDate()}일 ${DOW}요일`;
+
+function lastRead(){ try{ return JSON.parse(localStorage.getItem('biseotoon:last')||'null'); }catch(e){ return null; } }
+function saveLast(workId, ep){ try{ localStorage.setItem('biseotoon:last', JSON.stringify({workId, ep})); }catch(e){} }
+
+function header(mode){
+  const h = $('#hdr');
+  if(mode === 'reader'){ h.style.display='none'; return; }
+  h.style.display='flex';
+  h.innerHTML = `
+    <a class="brand serif" href="#/">
+      <svg viewBox="0 0 24 30" fill="none" aria-hidden="true">
+        <path d="M5 2h14a2 2 0 0 1 2 2v23l-9-6-9 6V4a2 2 0 0 1 2-2z" fill="#8C2E3C"/>
+      </svg>
+      <span class="bt">비서툰<small>매일 한 화, 세 편의 사랑</small></span>
+    </a>
+    <div class="today">${dayStr}<br>3작품 연재 중</div>`;
+  document.body.classList.remove('reading');
+}
+
+function showShorts(show){
+  const z = $('#shorts-zone');
+  if (z) z.hidden = !show;
+}
+function bindShortsFilter(){
+  const vf = $('#vfilters');
+  const sh = $('#vshelf');
+  if (!vf || !sh || vf.dataset.bound) return;
+  vf.dataset.bound = '1';
+  vf.addEventListener('click', ev => {
+    const b = ev.target.closest('button[data-ser]');
+    if (!b) return;
+    activeSeries = b.dataset.ser;
+    vf.querySelectorAll('.vf').forEach(el => el.classList.toggle('on', el.dataset.ser === activeSeries));
+    sh.querySelectorAll('a.vcard').forEach(a => {
+      a.hidden = (activeSeries !== '전체' && a.dataset.ser !== activeSeries);
+    });
+    sh.scrollLeft = 0;
+  });
+}
+
+function siteFoot(){
+  return `<footer class="foot">
+    <div>AI 비서 이전에 비서들은 무얼 했을까? · 비서툰 · <a href="mailto:contact@biseoting.my">contact@biseoting.my</a></div>
+    <div>v${esc(APP_VERSION)} · ${esc(APP_UPDATED_AT)}</div>
+  </footer>`;
+}
+
+function viewHome(){
+  header('home');
+  showShorts(true);
+  bindShortsFilter();
+  const last = lastRead();
+  const heroWork = (last && find(last.workId)) || W[0];
+  const heroEp = heroWork.episodes[Math.min((last && last.ep || 1) - 1, heroWork.episodes.length - 1)] || heroWork.episodes[0];
+  $('#app').innerHTML = `
+    <section class="hero">
+      <img src="${heroWork.cover}" alt="">
+      <div class="scrim"></div>
+      <div class="over">
+        <div class="kicker">오늘의 연재 · ${esc(heroWork.days)}</div>
+        <h1 class="serif">${esc(heroWork.title)}</h1>
+        <p>${esc(heroWork.logline)}</p>
+        <a class="btn" href="#/w/${heroWork.id}/${heroEp.no}">${last ? '이어 읽기' : '1화 읽기'} · ${esc(heroEp.title)}</a>
+      </div>
+    </section>
+
+    <h2 class="sec">연재 작품</h2>
+    ${W.map(w => {
+      const ep = w.episodes[w.episodes.length-1];
+      return `<a class="row" href="#/w/${w.id}">
+        <img class="thumb" src="${w.cover}" alt="">
+        <div class="body">
+          <div class="title serif">${esc(w.title)}</div>
+          <div class="log">${esc(w.logline)}</div>
+          <div class="meta">${esc(w.author)} <span class="dot">·</span> ${esc(w.style)} <span class="dot">·</span> <span class="new">${esc(ep.title)}</span></div>
+        </div>
+      </a>`;
+    }).join('')}
+  `;
+  $('#home-tail').innerHTML = `
+    <h2 class="sec">연재 편성</h2>
+    <table class="sched">
+      ${W.map(w => `<tr><th>${esc(w.days)}</th><td>${esc(w.title)} <span style="color:var(--muted)">· ${esc(w.author)}</span></td></tr>`).join('')}
+    </table>
+
+    ${siteFoot()}`;
+}
+
+function viewWork(id){
+  header('work');
+  showShorts(false);
+  $('#home-tail').innerHTML = '';
+  const w = find(id); if(!w){ location.hash='#/'; return; }
+  $('#app').innerHTML = `
+    <a class="back" href="#/">← 서재</a>
+    <div class="detail">
+      <img src="${w.cover}" alt="">
+      <div class="info">
+        <div class="kicker">${esc(w.days)} 연재</div>
+        <h1 class="serif">${esc(w.title)}</h1>
+        <div class="log">${esc(w.logline)}</div>
+        <div class="chips"><span class="chip">작가 ${esc(w.author)}</span><span class="chip">${esc(w.style)}</span></div>
+      </div>
+    </div>
+    <h2 class="sec">회차</h2>
+    ${w.episodes.map(e => `<a class="ep" href="#/w/${w.id}/${e.no}">
+      <div><div class="n serif">${esc(e.title)}</div><div class="d">${esc(e.date)}</div></div>
+      <span style="color:var(--muted); font-size:13px">${e.archived ? '정리됨' : '보기'}</span>
+    </a>`).join('')}
+    <div class="note">${esc(w.note||'')}</div>
+    ${siteFoot()}`;
+}
+
+function episodeImages(ep){
+  // 새 형식: ep.strips(세로 롱 스트립 1~2장). 옛 형식: ep.cuts[{img,cap}]의 img들을 그대로 이어 보여준다(하위 호환).
+  if (ep.archived) return [];
+  if (Array.isArray(ep.strips) && ep.strips.length) return ep.strips;
+  if (Array.isArray(ep.cuts)) return ep.cuts.map(c => c && c.img).filter(Boolean);
+  return [];
+}
+
+function viewReader(id, no){
+  header('reader');
+  showShorts(false);
+  $('#home-tail').innerHTML = '';
+  const w = find(id); if(!w){ location.hash='#/'; return; }
+  const ep = w.episodes.find(e => String(e.no) === String(no)); if(!ep){ location.hash='#/w/'+id; return; }
+  document.body.classList.add('reading');
+  saveLast(id, ep.no);
+  const idx = w.episodes.indexOf(ep);
+  const next = w.episodes[idx+1];
+  const imgs = episodeImages(ep);
+  const readerBody = ep.archived
+    ? `<div class="archived"><div class="f">${esc(w.title)} · ${esc(ep.title)}</div><p>이전 화는 정리되었습니다</p></div>`
+    : `<div class="cuts">${imgs.map(src => `<img class="cut strip" src="${src}" alt="" loading="lazy">`).join('')}</div>`;
+  $('#app').innerHTML = `
+    <div class="topbar">
+      <button onclick="location.hash='#/w/${w.id}'" aria-label="목록">←</button>
+      <div class="t serif">${esc(w.title)} · ${esc(ep.title)}</div>
+    </div>
+    ${readerBody}
+    <div class="endcard">
+      <div class="f">${esc(w.title)} · ${esc(ep.title)} 끝</div>
+      <div class="title serif">${next ? esc(next.title) : '다음 화는 내일 아침에'}</div>
+      <div class="next">${next ? '이어서 읽으실 수 있어요' : `${esc(w.days)} 연재 · 매일 아침 7시`}</div>
+      <div class="btns">
+        ${next ? `<a class="btn" href="#/w/${w.id}/${next.no}">다음 화</a>` : ''}
+        <a class="btn ghost" href="#/w/${w.id}">회차 목록</a>
+      </div>
+    </div>`;
+  window.scrollTo(0,0);
+  updateBar();
+}
+
+function updateBar(){
+  const el = $('#bar');
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  const p = h > 0 ? Math.min(1, window.scrollY / h) : 0;
+  el.style.width = (p*100) + '%';
+}
+window.addEventListener('scroll', updateBar, {passive:true});
+
+function route(){
+  const h = (location.hash || '#/').replace(/^#/, '');
+  const m = h.match(/^\/w\/([^/]+)(?:\/(\d+))?/);
+  if(m) { m[2] ? viewReader(m[1], m[2]) : viewWork(m[1]); }
+  else { viewHome(); window.scrollTo(0,0); }
+  if(!m) updateBar();
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
