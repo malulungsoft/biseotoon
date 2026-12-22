@@ -1,5 +1,5 @@
 /* 로판 서재 — 콘텐츠 매니페스트 (이 파일만 고치면 작품이 추가됩니다) */
-window.APP_VERSION = "0.4.0";
+window.APP_VERSION = "0.4.1";
 window.APP_UPDATED_AT = "2026-12-22";
 window.WORKS = [
   {

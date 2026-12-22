@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://biseotoon.vercel.app/sitemap.xml
+Sitemap: https://toon.biseoting.my/sitemap.xml
